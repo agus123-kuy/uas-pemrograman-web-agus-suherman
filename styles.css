@@ -1,0 +1,71 @@
+/* Custom styles for BayarKita (Mobile-First + Print Support) */
+.border-3 {
+  border-width: 3px;
+}
+
+.spa-section {
+  animation: fadeInUp 0.2s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-tab-desktop.active {
+  background-color: #f0fdfa;
+  color: #0f766e;
+  font-weight: 700;
+}
+.dark .nav-tab-desktop.active {
+  background-color: rgba(20, 184, 166, 0.15);
+  color: #2dd4bf;
+}
+
+.nav-tab-mobile {
+  color: #64748b;
+}
+.nav-tab-mobile.active {
+  color: #0d9488;
+}
+.dark .nav-tab-mobile.active {
+  color: #2dd4bf;
+}
+
+/* Print media query untuk cetak struk rapi */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receipt-modal,
+  #receipt-modal #printable-receipt,
+  #receipt-modal #printable-receipt * {
+    visibility: visible;
+  }
+  #receipt-modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #fff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  #printable-receipt {
+    color: #000 !important;
+    background: #fff !important;
+    width: 100% !important;
+    max-width: 420px;
+    margin: 0 auto;
+    border: 1px dashed #666;
+    padding: 20px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
